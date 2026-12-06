@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="8" fill="#b5352b"/>
+  <rect x="6.5" y="6.5" width="51" height="51" rx="4" fill="none" stroke="#f6ead0" stroke-opacity="0.82" stroke-width="2.2"/>
+  <g fill="#f6ead0" font-family="'KingHwaOldSong','Songti TC','Kaiti TC',serif" font-size="22" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <text x="20" y="20">不</text>
+    <text x="44" y="20">一</text>
+    <text x="20" y="44">二</text>
+    <text x="44" y="44">念</text>
+  </g>
+</svg>

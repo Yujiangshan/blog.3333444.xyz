@@ -1,38 +1,43 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>问答 · 寂照</title>
+    <title>問答 · 不二與一念</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <style>
         @font-face {
             font-family: 'JingHua';
-            src: url('https://media.3333444.xyz/fonts/JingHuaOldSong.ttf') format('truetype');
+            src: local('KingHwaOldSong'), local('KingHwa_OldSong'), url('https://media.3333444.xyz/fonts/JingHuaOldSong.ttf') format('truetype');
             font-display: swap;
         }
         @import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css');
 
         :root {
-            --bg: #faf9f7; --bg2: #f2f0ec; --bg3: #e8e5df;
-            --text: #2c2820; --text2: #6b6358; --text3: #a09890;
-            --border: rgba(44,40,32,0.12); --accent: #8b7355;
-            --max-w: 720px; --base-fz: 16px; --nav-fz: 22px;
-            --msg-fz: 16px; --input-fz: 16px;
+            --bg: #f3ead6; --bg2: #eae0c8; --bg3: #ded1b4;
+            --text: #211e1a; --text2: #4a453d; --text3: #7a7163;
+            --border: rgba(33,30,26,0.13); --accent: #b5352b;
+            --max-w: 760px; --base-fz: 16px; --nav-fz: 23px;
+            --msg-fz: 16.5px; --input-fz: 16px;
         }
         body.mode-big {
-            --text: #1a1712; --text2: #3d3932; --text3: #70685e;
-            --border: rgba(44,40,32,0.25); --accent: #7a6143;
-            --max-w: 800px; --base-fz: 20px; --nav-fz: 26px;
+            --text: #181511; --text2: #3b362f; --text3: #6e6559;
+            --border: rgba(33,30,26,0.24); --accent: #9e2a21;
+            --max-w: 820px; --base-fz: 20px; --nav-fz: 26px;
             --msg-fz: 20px; --input-fz: 18px;
         }
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg: #1a1917; --bg2: #232220; --bg3: #2d2c28;
-                --text: #e8e4dc; --text2: #a09890; --text3: #6b6358;
-                --border: rgba(232,228,220,0.1); --accent: #c4a878;
+                --bg: #191714; --bg2: #23201b; --bg3: #2d2922;
+                --text: #ebe2cf; --text2: #b8ad98; --text3: #827869;
+                --border: rgba(235,226,207,0.12); --accent: #cc4b40;
             }
         }
+        .nav-brand { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; margin-right: 10px; }
+        .nav-seal { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; width: 25px; height: 25px; padding: 2px; background: var(--accent); color: #f6ead0; border-radius: 3px; transform: rotate(-2.5deg); font-family: 'JingHua', serif; font-size: 9.5px; line-height: 1; flex-shrink: 0; }
+        .nav-seal::after { content: ''; position: absolute; inset: 2px; border: 1px solid rgba(246,234,208,0.76); border-radius: 1.5px; pointer-events: none; }
+        .nav-seal i { font-style: normal; display: flex; align-items: center; justify-content: center; }
 
         *, *::before, *::after {
             box-sizing: border-box;
@@ -62,7 +67,7 @@
             flex-shrink: 0;
         }
         .nav-title {
-            font-family: 'JingHua', serif; font-size: var(--nav-fz);
+            font-family: 'JingHua', 'KingHwaOldSong', 'Kaiti TC', 'LXGW WenKai', serif; font-size: var(--nav-fz);
             color: var(--text); text-decoration: none;
             white-space: nowrap; margin-right: 10px;
             letter-spacing: 0.08em;
@@ -102,7 +107,7 @@
         }
         .welcome-title {
             text-align: center;
-            font-family: 'JingHua', serif; font-size: 30px;
+            font-family: 'JingHua', 'KingHwaOldSong', 'Kaiti TC', 'LXGW WenKai', serif; font-size: 30px;
             color: var(--accent); margin-bottom: 6px;
             letter-spacing: 0.15em;
         }
@@ -218,7 +223,7 @@
         }
 
         .bubble h1, .bubble h2, .bubble h3 {
-            font-family: 'JingHua', serif;
+            font-family: 'JingHua', 'KingHwaOldSong', 'Kaiti TC', 'LXGW WenKai', serif;
             font-weight: normal;
             margin: 0.8em 0 0.3em;
             color: var(--text);
@@ -339,25 +344,26 @@
 </head>
 <body>
     <nav class="nav">
-        <a href="/" class="nav-title">寂照</a>
+        <a href="/" class="nav-brand"><span class="nav-title" style="margin-right:0">不二與一念</span><span class="nav-seal" aria-hidden="true"><i>不</i><i>一</i><i>二</i><i>念</i></span></a>
         <div class="nav-right">
             <button class="btn-toggle" onclick="toggleMode()" id="modeBtn">大字版</button>
             <div class="nav-links">
                 <a href="/">文章</a>
-                <a href="/chat.html" class="active">问答</a>
+                <a href="/chat.html" class="active">問答</a>
+                <a href="/about.html">關於</a>
             </div>
         </div>
     </nav>
 
     <div class="main">
         <div id="welcome">
-            <p class="welcome-title">问 道</p>
-            <p class="welcome-sub">基于佛法经典与大德开示的智能问答</p>
+            <p class="welcome-title">問 道</p>
+            <p class="welcome-sub">基於佛法經典與歷代大德開示的經論問答</p>
             <div class="examples">
-                <button onclick="askExample(this)">什么是空性</button>
-                <button onclick="askExample(this)">心乱时怎么摄心</button>
-                <button onclick="askExample(this)">放不下怎么办</button>
-                <button onclick="askExample(this)">如何观照自心</button>
+                <button onclick="askExample(this)">什麼是空性</button>
+                <button onclick="askExample(this)">心亂時怎麼攝心</button>
+                <button onclick="askExample(this)">放不下怎麼辦</button>
+                <button onclick="askExample(this)">如何觀照自心</button>
             </div>
         </div>
         <div id="messages" class="messages"></div>
@@ -366,8 +372,8 @@
 
     <div class="input-area">
         <div class="input-row">
-            <textarea id="input" placeholder="输入您的问题…" rows="1"></textarea>
-            <button class="btn-send" id="sendBtn" onclick="send()">提问</button>
+            <textarea id="input" placeholder="輸入您的問題…" rows="1"></textarea>
+            <button class="btn-send" id="sendBtn" onclick="send()">提問</button>
         </div>
         <div id="quotaInfo" class="quota-status"></div>
     </div>
@@ -379,23 +385,23 @@
         let isSending   = false;
         const API_URL   = "https://api.3333444.xyz";
         const LOADING_MSGS = [
-            "正在查询佛法经典",
-            "正在匹配大德开示",
-            "正在比对注疏义理",
-            "正在准备文本",
-            "如如不动，稍候片刻"
+            "正在查詢佛法經典",
+            "正在匹配大德開示",
+            "正在比對注疏義理",
+            "正在準備文本",
+            "如如不動，稍候片刻"
         ];
 
         /* ── 大字模式 ── */
         function toggleMode() {
             const isBig = document.body.classList.toggle('mode-big');
             localStorage.setItem('jz-big-mode', isBig);
-            document.getElementById('modeBtn').textContent = isBig ? "标准字" : "大字版";
+            document.getElementById('modeBtn').textContent = isBig ? "標準字" : "大字版";
         }
         (function initMode() {
             const saved = localStorage.getItem('jz-big-mode') === 'true';
             if (saved) document.body.classList.add('mode-big');
-            document.getElementById('modeBtn').textContent = saved ? "标准字" : "大字版";
+            document.getElementById('modeBtn').textContent = saved ? "標準字" : "大字版";
         })();
 
         /* ── Markdown 渲染 ── */

@@ -1,251 +1,144 @@
-<!DOCTYPE html>
-<html lang="zh-Hans">
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>关于 · 寂照</title>
-<style>@font-face {
-  font-family: 'JingHua';
-  src: url('https://media.3333444.xyz/fonts/JingHuaOldSong.ttf') format('truetype');
-  font-display: swap;
-}
+<title>關於 · 不二與一念</title>
+<meta name="description" content="不二與一念——不灌雞湯、不恐嚇因果，十分鐘把佛經裡卡住你的疑問講透。每集對白全文與經論出處。">
+<meta property="og:title" content="關於 · 不二與一念">
+<meta property="og:description" content="不二與一念——不灌雞湯、不恐嚇因果，十分鐘把佛經裡卡住你的疑問講透。每集對白全文與經論出處。">
+<meta property="og:image" content="https://blog.3333444.xyz/banner.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>@font-face { font-family: 'JingHua'; src: local('KingHwaOldSong'), local('KingHwa_OldSong'), url('https://media.3333444.xyz/fonts/JingHuaOldSong.ttf') format('truetype'); font-display: swap; }
 @import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css');
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+*, *::before, *::after { box-sizing: border-box; }
 :root {
-  --bg: #faf9f7;
-  --bg2: #f2f0ec;
-  --text: #2c2820;
-  --text2: #6b6358;
-  --text3: #a09890;
-  --border: rgba(44,40,32,0.12);
-  --max-w: 720px;
+  --bg: #f3ead6; --bg-top: #fbf6e9; --bg2: #eae0c8; --bg3: #ded1b4;
+  --card: rgba(252, 248, 238, 0.72);
+  --text: #211e1a; --text2: #4a453d; --text3: #7a7163;
+  --vermilion: #b5352b; --vermilion-soft: rgba(181, 53, 43, 0.10);
+  --who-buer: #8f3126;
+  --title-font: 'JingHua', 'KingHwaOldSong', 'Kaiti TC', 'LXGW WenKai', 'Kaiti SC', serif;
+  --border: rgba(33, 30, 26, 0.13); --max-w: 760px;
 }
-
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1a1917;
-    --bg2: #232220;
-    --text: #e8e4dc;
-    --text2: #a09890;
-    --text3: #6b6358;
-    --border: rgba(232,228,220,0.1);
+    --bg: #191714; --bg-top: #211e19; --bg2: #23201b; --bg3: #2d2922;
+    --card: rgba(36, 32, 27, 0.78);
+    --text: #ebe2cf; --text2: #b8ad98; --text3: #827869;
+    --vermilion: #cc4b40; --vermilion-soft: rgba(204, 75, 64, 0.16);
+    --who-buer: #d86c5e;
+    --border: rgba(235, 226, 207, 0.12);
   }
 }
-
-html { font-size: 18px; }
-body {
-  font-family: 'LXGW WenKai', 'PingFang SC', serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.9;
-  padding: 0 1.5rem;
+body { margin: 0; font-family: 'LXGW WenKai', 'Kaiti TC', 'Kaiti SC', serif; background: radial-gradient(ellipse 100% 460px at 50% 0%, var(--bg-top) 0%, var(--bg) 100%); background-color: var(--bg); color: var(--text); line-height: 1.85; padding: 0 1.4rem; min-height: 100vh; }
+.wrap { max-width: var(--max-w); margin: 0 auto; padding: 2.2rem 0 3.5rem; }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 0 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 2.2rem; }
+.nav-brand { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+.nav-title { font-family: var(--title-font); font-size: 25px; color: var(--text); letter-spacing: 0.12em; line-height: 1; white-space: nowrap; }
+.nav-seal { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; width: 27px; height: 27px; padding: 2px; background: var(--vermilion); color: #f6ead0; border-radius: 3px; transform: rotate(-2.5deg); font-family: 'JingHua', 'KingHwaOldSong', 'Songti TC', serif; font-size: 10px; line-height: 1; box-shadow: 0 2px 5px rgba(130,36,28,0.22); flex-shrink: 0; }
+.nav-seal::after { content: ''; position: absolute; inset: 2px; border: 1px solid rgba(246,234,208,0.76); border-radius: 1.5px; pointer-events: none; }
+.nav-seal i { font-style: normal; display: flex; align-items: center; justify-content: center; }
+.nav-links { display: flex; align-items: center; gap: 1.35rem; font-size: 16.5px; white-space: nowrap; }
+.show-xs { display: none; }
+.nav-links a { text-decoration: none; color: var(--text2); padding-bottom: 2px; border-bottom: 2px solid transparent; transition: color 0.18s, border-color 0.18s; }
+.nav-links a:hover { color: var(--vermilion); }
+.nav-links a.active { color: var(--text); border-bottom-color: var(--vermilion); font-weight: bold; }
+.hero-banner { display: block; margin: -0.4rem 0 2.3rem; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 8px 26px rgba(33, 26, 16, 0.08); background: var(--bg2); transition: transform 0.22s ease, box-shadow 0.22s ease; }
+.hero-banner:hover { transform: translateY(-1px); box-shadow: 0 12px 32px rgba(33, 26, 16, 0.13); }
+.hero-banner img { width: 100%; height: auto; display: block; }
+@media (prefers-color-scheme: dark) { .hero-banner img { filter: brightness(0.90) contrast(1.02); } }
+.post-item { padding: 1.85rem 0; border-bottom: 1px solid var(--border); }
+.post-date { font-size: 14.5px; color: var(--text3); margin-bottom: 0.45rem; letter-spacing: 0.06em; display: flex; align-items: center; gap: 0.45rem; }
+.post-date::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--vermilion); opacity: 0.72; display: inline-block; }
+.post-link { font-family: var(--title-font); font-size: 22px; line-height: 1.5; color: var(--text); text-decoration: none; display: block; margin-bottom: 0.65rem; transition: color 0.18s; }
+.post-link:hover { color: var(--vermilion); }
+.post-excerpt { font-size: 16.5px; color: var(--text2); line-height: 1.8; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pagination { display: flex; justify-content: center; align-items: center; gap: 0.45rem; padding: 3.2rem 0 1rem; }
+.pagination a { color: var(--text2); text-decoration: none; min-width: 34px; text-align: center; cursor: pointer; padding: 4px 6px; border-radius: 4px; }
+.pagination a:hover:not(.disabled) { color: var(--vermilion); }
+.pagination .current { color: var(--vermilion); font-weight: bold; border-bottom: 2px solid var(--vermilion); border-radius: 0; }
+.pagination .disabled { opacity: 0.25; cursor: not-allowed; }
+.article-head { text-align: center; margin: 0.6rem 0 2.6rem; }
+.article-head h1 { font-family: var(--title-font); font-weight: normal; font-size: 29px; line-height: 1.48; margin: 0; color: var(--text); letter-spacing: 0.03em; }
+.head-rule { width: 64px; height: 2px; background: var(--vermilion); opacity: 0.65; margin: 1.15rem auto 0.85rem; border-radius: 2px; }
+.article-date { font-size: 15px; color: var(--text3); letter-spacing: 0.08em; }
+sup.ref { font-size: 0.7em; margin-left: 0.16em; }
+sup.ref a { color: var(--vermilion); opacity: 0.85; text-decoration: none; padding: 0 1px; }
+sup.ref a:hover { opacity: 1; text-decoration: underline; }
+table.refs { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.75; margin: 1rem 0 2rem; }
+table.refs th, table.refs td { border-bottom: 1px solid var(--border); padding: 0.55rem 0.45rem; text-align: left; vertical-align: top; }
+table.refs th { color: var(--text2); font-family: var(--title-font); font-weight: normal; white-space: nowrap; border-bottom: 1.5px solid var(--border); }
+table.refs td:first-child { white-space: nowrap; color: var(--vermilion); font-weight: bold; }
+table.refs td:nth-child(2) { width: 28%; min-width: 7.5em; color: var(--text2); }
+table.refs tr:target { background: var(--vermilion-soft); }
+.site-foot { margin-top: 3.6rem; padding-top: 1.6rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap; font-size: 14.5px; color: var(--text3); }
+.site-foot a { color: var(--text2); text-decoration: none; }
+.site-foot a:hover { color: var(--vermilion); }
+@media (max-width: 640px) {
+  body { padding: 0 1.05rem; }
+  .wrap { padding: 1.2rem 0 2.8rem; }
+  .nav { margin-bottom: 1.5rem; padding: 0.65rem 0 0.95rem; gap: 0.5rem; }
+  .nav-brand { gap: 0.38rem; }
+  .nav-title { font-size: 19px; letter-spacing: 0.05em; }
+  .nav-seal { width: 23px; height: 23px; font-size: 8.5px; }
+  .nav-links { gap: 0.75rem; font-size: 14.5px; }
+  .hide-xs { display: none; }
+  .show-xs { display: inline; }
+  .hero-banner { margin: -0.2rem 0 1.7rem; border-radius: 8px; }
+  .post-link { font-size: 20px; }
+  .article-head h1 { font-size: 24px; }
+  table.refs { display: block; overflow-x: auto; }
 }
 
-.wrap { max-width: var(--max-w); margin: 0 auto; padding: 3rem 0; }
+.article-body { font-size: 20px; line-height: 2; letter-spacing: 0.02em; }
+.article-body p { margin: 0 0 1.1em; }
+.article-body h2 { font-family: var(--title-font); font-weight: normal; font-size: 24.5px; line-height: 1.45; margin: 2.5em 0 0.95em; padding-left: 0.62em; border-left: 3px solid var(--vermilion); }
+.article-body .who { font-family: var(--title-font); font-size: 0.88em; color: var(--text2); margin-right: 0.28em; }
+.article-body .who-buer { color: var(--who-buer); }
+.article-body table.refs { font-size: 16px; line-height: 1.8; }
+.yt-box { margin: 0 0 2.6rem; }
+.yt-wait { background: var(--card); border: 1px solid var(--border); border-left: 3.5px solid var(--vermilion); border-radius: 8px; padding: 0.95rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem 1.2rem; flex-wrap: wrap; font-size: 16.5px; line-height: 1.6; color: var(--text2); }
+.yt-wait a { color: var(--vermilion); text-decoration: none; font-weight: bold; }
+.yt-wait a:hover { text-decoration: underline; }
+.yt-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; background: #141312; border: 1px solid var(--border); box-shadow: 0 8px 26px rgba(33, 26, 16, 0.10); }
+.yt-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-cap { margin-top: 0.55rem; text-align: right; font-size: 14.5px; line-height: 1.5; color: var(--text3); }
+.yt-cap a { color: var(--text2); text-decoration: none; border-bottom: 1px solid var(--border); }
+.yt-cap a:hover { color: var(--vermilion); border-bottom-color: var(--vermilion); }
+.yt-cap span { margin: 0 0.35rem; }
+@media (max-width: 640px) { .article-body { font-size: 19px; } .article-body h2 { font-size: 22px; } .yt-wait { font-size: 15px; padding: 0.85rem 1rem; } }
 
-/* 导航 */
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 2rem 0 3rem;
-  border-bottom: 0.5px solid var(--border);
-  margin-bottom: 3rem;
-}
-.nav-title {
-  font-family: 'JingHua', serif;
-  font-size: 22px;
-  color: var(--text);
-  text-decoration: none;
-  letter-spacing: 0.2em;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-}
-.nav-links { display: flex; gap: 1.5rem; }
-.nav-links a {
-  font-size: 18px;
-  color: var(--text3);
-  text-decoration: none;
-  letter-spacing: 0.05em;
-}
-.nav-links a:hover { color: var(--text2); }
-
-/* 文章列表 */
-.post-item {
-  padding: 1.75rem 0;
-  border-bottom: 0.5px solid var(--border);
-}
-.post-item:last-child { border-bottom: none; }
-.post-date {
-  font-size: 18px;
-  color: var(--text3);
-  letter-spacing: 0.08em;
-  margin-bottom: 0.4rem;
-}
-.post-link {
-  font-family: 'JingHua', serif;
-  font-size: 20px;
-  color: var(--text);
-  text-decoration: none;
-  line-height: 1.6;
-  display: block;
-  margin-bottom: 0.5rem;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.03);
-}
-.post-link:hover { 
-  color: var(--text2); 
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease; /* 让变化过程变顺滑 */
-}
-.post-excerpt {
-  font-size: 18px;
-  color: var(--text2);
-  line-height: 1.8;
-}
-.post-tags { margin-top: 0.6rem; display: flex; gap: 6px; flex-wrap: wrap; }
-.tag {
-  font-size: 15px;
-  color: var(--text3);
-  background: var(--bg2);
-  padding: 2px 8px;
-  border-radius: 2px;
-  letter-spacing: 0.03em;
-}
-
-/* 文章页 */
-.article-header { text-align: center; padding: 2rem 0 2.5rem; border-bottom: 0.5px solid var(--border); margin-bottom: 2.5rem; }
-.article-title {
-  font-family: 'JingHua', serif;
-  font-size: 24px;
-  color: var(--text);
-  line-height: 1.6;
-  margin-bottom: 1rem;
-}
-.article-meta {
-  font-size: 15px;
-  color: var(--text3);
-  letter-spacing: 0.08em;
-}
-.cover-img {
-  width: 100%;
-  max-height: 420px;
-  object-fit: cover;
-  border-radius: 2px;
-  margin-bottom: 2.5rem;
-  opacity: 0.92;
-}
-.article-body { font-size: 18px; line-height: 1.95; }
-.article-body h2 {
-  font-family: 'JingHua', serif;
-  font-size: 24px;
-  font-weight: 400;
-  color: var(--text2);
-  margin: 2rem 0 1rem;
-  letter-spacing: 0.05em;
-}
-.article-body p { margin-bottom: 1.3rem; }
-.article-body blockquote {
-  border-left: 2px solid var(--border);
-  padding-left: 1rem;
-  color: var(--text2);
-  margin: 1.5rem 0;
-}
-
-/* 英文区块 */
-.en-section {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 0.5px solid var(--border);
-  font-family: Georgia, serif;
-  color: var(--text2);
-}
-.en-section h2 {
-  font-size: 24px;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  margin-bottom: 1rem;
-  color: var(--text3);
-}
-.en-section p { font-size: 18px; line-height: 1.9; margin-bottom: 1rem; }
-
-/* 页脚 */
-.article-footer {
-  text-align: center;
-  padding: 3rem 0 2rem;
-  font-size: 15px;
-  color: var(--text3);
-  letter-spacing: 0.2em;
-}
-.back-link {
-  display: inline-block;
-  margin-top: 2rem;
-  font-size: 15px;
-  color: var(--text3);
-  text-decoration: none;
-  letter-spacing: 0.05em;
-}
-.back-link:hover { color: var(--text2); }
-
-/* 分隔 */
-.divider {
-  text-align: center;
-  color: var(--text3);
-  font-size: 14px;
-  padding: 2rem 0 1rem;
-  letter-spacing: 0.3em;
-}
-
-/* 评论区 */
-.comments {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 0.5px solid var(--border);
-}
-
-/* 分享栏 */
-.share-bar {
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
-  border-top: 0.5px solid var(--border);
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.share-link {
-  font-size: 12px;
-  color: var(--text3);
-  text-decoration: none;
-  padding: 4px 12px;
-  border: 0.5px solid var(--border);
-  border-radius: 2px;
-  letter-spacing: 0.05em;
-  transition: color 0.2s;
-}
-.share-link:hover { color: var(--text2); }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <nav class="nav">
-  <a href="/" class="nav-title">寂照</a>
-  <div class="nav-links">
-    <a href="/">文章</a>
-    <a href="/chat.html">问答</a>
-    <a href="/about.html">关于</a>
-  </div>
-</nav>
-  <article>
-    <header class="article-header">
-      <h1 class="article-title">关于寂照</h1>
-    </header>
-    <div class="article-body">
-      <p>寂照，取自永嘉证道歌「寂寂惺惺」，寂而常照，照而常寂。</p>
-      <p>这里是一个基于真实佛经典籍与历代大德开示构建的智能问答系统。</p>
-      <p>致力于解答您在工作、生活与修行中的疑惑。不仅为您开解经文深层义理，更注重给出现实境遇中的转心化境之道和落地实修建议。</p>
+.about-list { list-style: none; padding: 0; margin: 1.4em 0; }
+.about-list li { position: relative; padding-left: 1.35em; margin-bottom: 0.7em; }
+.about-list li::before { content: '・'; position: absolute; left: 0; color: var(--vermilion); font-weight: bold; }
+.about-cta { margin-top: 2.2rem; padding: 1.1rem 1.35rem; background: var(--card); border: 1px solid var(--border); border-left: 3.5px solid var(--vermilion); border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 0.8rem 1.2rem; flex-wrap: wrap; font-size: 17px; }
+.about-cta a { color: var(--vermilion); font-weight: bold; text-decoration: none; }
+.about-cta a:hover { text-decoration: underline; }
+</style></head>
+<body><div class="wrap"><nav class="nav">
+    <a href="/" class="nav-brand"><span class="nav-title">不二與一念</span><span class="nav-seal" aria-hidden="true"><i>不</i><i>一</i><i>二</i><i>念</i></span></a>
+    <div class="nav-links">
+        <a href="/" class="">文章</a>
+        <a href="/chat.html" class="">問答</a>
+        <a href="/about.html" class="active">關於</a>
+        <a href="https://www.youtube.com/@%E4%B8%80%E5%BF%B5%E4%B8%8D%E4%BA%8C" target="_blank" rel="noopener"><span class="hide-xs">YouTube</span><span class="show-xs">頻道</span> ↗</a>
+    </div></nav>
+<a href="https://www.youtube.com/@%E4%B8%80%E5%BF%B5%E4%B8%8D%E4%BA%8C" target="_blank" rel="noopener" class="hero-banner" title="前往 YouTube「不二與一念」頻道">
+  <picture><source media="(max-width: 640px)" srcset="/banner-mobile.jpg"><img src="/banner.jpg" alt="不二與一念 — 不灌雞湯・不恐嚇因果　十分鐘看懂佛經原義" /></picture>
+</a>
+<article>
+  <header class="article-head"><h1>關於「不二與一念」</h1><div class="head-rule"></div></header>
+  <div class="article-body">
+    <p>不灌雞湯、不恐嚇因果，十分鐘用一個畫面，把佛經裡卡住你的疑問講透。</p>
+    <p>報應逃得掉嗎？迴向收得到嗎？臨終念不出佛怎麼辦？在家修行會輸給出家人嗎？<br>一念小沙彌發問，不二師父答疑——從經論原文講起，法理直說，不繞彎。</p>
+    <ul class="about-list">
+      <li>經文逐字核對《大藏經》（CBETA），句句附白話與出處編號，有據可查</li>
+      <li>每集一個具體畫面，不堆術語，把一個道理看明白</li>
+      <li>每週二、六 早上 6:30 於 YouTube 更新</li>
+    </ul>
+    <p>本站收錄每集動畫的對白全文與經論注疏引用表，並保留經典檢索「<a href="/chat.html" style="color:var(--vermilion);text-decoration:none;border-bottom:1px solid var(--vermilion);">問答</a>」功能，供讀者按句查核原典出處。</p>
+    <div class="about-cta">
+      <span>歡迎訂閱頻道，每週兩次，陪你把佛法真正讀懂。</span>
+      <a href="https://www.youtube.com/@%E4%B8%80%E5%BF%B5%E4%B8%8D%E4%BA%8C" target="_blank" rel="noopener">前往 YouTube @一念不二 →</a>
     </div>
-  </article>
-  <a href="/" class="back-link">← 返回列表</a>
-</div>
-</body>
-</html>
+  </div>
+</article>
+<footer class="site-foot"><a href="/">← 返回文章列表</a><a href="https://www.youtube.com/@%E4%B8%80%E5%BF%B5%E4%B8%8D%E4%BA%8C" target="_blank" rel="noopener">YouTube @一念不二 · 每週二、六早 6:30 更新 ↗</a></footer></div></body></html>
