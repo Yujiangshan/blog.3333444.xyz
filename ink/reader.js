@@ -161,7 +161,7 @@
   const prefs = {};
   try { Object.assign(prefs,JSON.parse(localStorage.getItem('ink.typeset'))); } catch {}
   const rows = [
-    ['face','字體',['宋體','黑體','楷體'],0],
+    ['face','字體',['宋體','黑體','霞鶩文楷'],2],
     ['size','字號',['小','標準','大','特大'],body.classList.contains('large') ? 2 : 1],
     ['space','行距',['緊湊','適中','寬鬆'],1]
   ];
@@ -173,6 +173,35 @@
     if (anchor && top < innerHeight && scrollY > 80) window.scrollBy(0,anchor.getBoundingClientRect().top - top);
   }
   body.classList.remove('large');
+  const controls = {};
+  const sample = make('div','type-sample','一念問道，不二解惑');
+  const caption = make('div','type-caption');
+  caption.setAttribute('role','status');
+  const reset = make('button','type-reset','恢復預設');
+  reset.type = 'button';
+  const foot = make('div','type-foot');
+  foot.append(caption,reset);
+  let previewId = 0;
+  async function preview() {
+    const current = ++previewId;
+    const size = Math.round(parseFloat(getComputedStyle(article).fontSize)) + ' px';
+    const show = label => {
+      if (current === previewId) caption.textContent = label + ' · ' + size;
+    };
+    if (prefs.face === 1) return show('黑體');
+    const family = prefs.face === 2 ? 'Ink Wen Kai' : 'Ink Song';
+    const label = prefs.face === 2 ? '霞鶩文楷' : '宋體';
+    show('載入字體中');
+    try {
+      const loaded = await document.fonts.load('20px "' + family + '"', sample.textContent);
+      if (loaded.length) return show(label);
+    } catch { /* Offline readers may still have a system font. */ }
+    show('裝置字體');
+  }
+  function saveLayout() {
+    try { localStorage.setItem('ink.typeset', JSON.stringify(prefs)); } catch {}
+    preview();
+  }
   for (const [key,label,choices,initial] of rows) {
     const group = make('div','setting');
     group.setAttribute('role','group');
@@ -180,9 +209,10 @@
     group.append(make('span','',label));
     const buttons = choices.map((text,i) => {
       const button = make('button','',text);
+      button.type = 'button';
       button.onclick = () => {
         preserve(() => apply(i));
-        try { localStorage.setItem('ink.typeset', JSON.stringify(prefs)); } catch {}
+        saveLayout();
       };
       group.append(button);
       return button;
@@ -192,12 +222,19 @@
       body.dataset[key] = String(next);
       buttons.forEach((el,i) => el.setAttribute('aria-pressed', String(i===next)));
     }
+    controls[key] = apply;
     apply(Number.isInteger(prefs[key]) && buttons[prefs[key]] ? prefs[key] : initial);
     tools.append(group);
   }
+  reset.onclick = () => {
+    preserve(() => { controls.face(2); controls.size(1); controls.space(1); });
+    saveLayout();
+  };
+  tools.append(sample,foot);
   function menu(open) {
     tools.hidden = !open;
     type.setAttribute('aria-expanded',String(open));
+    if (open) preview();
   }
   type.onclick = () => menu(tools.hidden);
   document.addEventListener('pointerdown',e => {
