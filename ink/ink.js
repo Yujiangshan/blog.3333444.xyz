@@ -624,15 +624,27 @@
     frame.contentWindow.postMessage({type:'reader.draft', id:serial, draft:pending},chat);
   }
   function sendPalette() {
-    frame?.contentWindow?.postMessage({type:'reader.connect', dark:document.documentElement.dataset.palette==='dark'},chat);
+    frame?.contentWindow?.postMessage({type:'reader.connect', dark:document.documentElement.dataset.palette === 'dark' ||
+      (!document.documentElement.dataset.palette && matchMedia('(prefers-color-scheme: dark)').matches)},chat);
+  }
+  let legacyTimer;
+  function reveal() {
+    clearTimeout(legacyTimer);
+    if (ready) return;
+    ready = true;
+    frame.style.visibility = 'visible';
+    loading.hidden = true;
+    sendDraft();
   }
   window.addEventListener('message', e => {
     if (!frame || e.origin !== chat || e.source !== frame.contentWindow) return;
     if (e.data?.type === 'buddha.ready') {
-      ready = true;
-      loading.hidden = true;
       sendPalette();
-      sendDraft();
+      // A previous deployment understands reader.connect but has no render acknowledgement.
+      clearTimeout(legacyTimer);
+      if (!ready && !e.data.waitsForLayout) legacyTimer = setTimeout(reveal, 2400);
+    } else if (e.data?.type === 'buddha.rendered') {
+      reveal();
     } else if (e.data?.type === 'buddha.draft' && e.data.id === serial && panel.open) {
       clearTimeout(timer);
       if (e.data.accepted) {
@@ -646,12 +658,12 @@
     frame = document.createElement('iframe');
     frame.referrerPolicy = 'no-referrer';
     frame.title = '法語禪心 · 佛法問答';
+    frame.style.visibility = 'hidden';
     frame.src = chat + '/';
-    frame.addEventListener('load',() => {
-      loading.hidden = true;
-      sendPalette();
-      if (panel.open && pending && !ready) notify('可複製選句，再貼到下方輸入框。',true);
-    });
+    setTimeout(() => {
+      if (!ready) loading.textContent = '載入較久，您可以先返回原文，或點右上方獨立開啟。';
+    },9000);
+    frame.addEventListener('load', sendPalette);
     panel.querySelector('.ask-host').append(frame);
     new MutationObserver(sendPalette).observe(document.documentElement,{attributes:true,attributeFilter:['data-palette']});
   }
@@ -690,7 +702,7 @@
     }
     if (pending) timer = setTimeout(() => {
       if (pending && panel.open) notify('可複製選句，再貼到下方輸入框。',true);
-    },3500);
+    },9000);
   }
   if (bar && article) {
     article.dataset.askSource = 'true';
@@ -707,6 +719,8 @@
     if (panel.open && !choice) panel.close();
     else open(button,choice);
   };
+  link.href = chat + '/';
+  link.rel = 'noreferrer';
   link.onclick = e => {
     if (e.metaKey || e.altKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
