@@ -546,3 +546,188 @@
     progress();
   }
 })();
+
+// Loaded after the blog reader. Do not load a third-party frame while reading.
+(() => {
+  const link = document.querySelector('.mast a[href$="chat.html"]');
+  if (window !== window.top || !link || document.body.classList.contains('chat') || !window.HTMLDialogElement) return;
+  const chat = 'https://chat.3333444.xyz';
+  const article = document.querySelector('.article-body');
+  const bar = document.querySelector('.reading');
+  const wide = matchMedia('(min-width: 1060px)');
+  const panel = document.createElement('dialog');
+  panel.id = 'reader-chat';
+  panel.setAttribute('aria-label','隨文問答');
+  panel.innerHTML = `
+    <div class="ask-nav">
+      <button class="ask-close" type="button" autofocus>‹　${bar ? '返回原文' : '返回博客'}</button>
+      <span>隨文問答</span>
+      <a href="${chat}/" rel="noopener noreferrer" target="_blank">獨立開啟 ↗</a>
+    </div>
+    <div class="ask-note" hidden>
+      <div role="status"></div>
+      <button type="button">複製提問</button>
+    </div>
+    <div class="ask-host"><div class="ask-loading" role="status">正在開啟問答…</div></div>`;
+  document.body.append(panel);
+  const note = panel.querySelector('.ask-note');
+  const copy = note.querySelector('button');
+  const status = note.querySelector('[role=status]');
+  const close = panel.querySelector('.ask-close');
+  const loading = panel.querySelector('.ask-loading');
+  const button = document.createElement('button');
+  button.id = 'ask-passage';
+  button.type = 'button';
+  button.setAttribute('aria-controls',panel.id);
+  button.textContent = '問答';
+  button.title = '選取正文中的一句話，就可以問這句';
+  if (bar && article) bar.querySelector('#focus').before(button);
+  let frame, ready = false, pending = '', serial = 0, highlighted, timer, originator;
+  let pressed = null;
+  function selection() {
+    const sel = getSelection();
+    if (!article || !sel || !sel.rangeCount || sel.isCollapsed ||
+        !article.contains(sel.anchorNode) || !article.contains(sel.focusNode)) return null;
+    const range = sel.getRangeAt(0);
+    const part = range.cloneContents();
+    part.querySelectorAll('.who,.gloss,.annotation,sup,button,.refs').forEach(el => el.remove());
+    const text = part.textContent.replace(/\s+/g,' ').trim();
+    const line = range.startContainer.parentElement?.closest('p');
+    return text ? {text, line} : null;
+  }
+  function showChoice() {
+    const value = selection() ? '問這句' : '問答';
+    if (button.textContent !== value) button.textContent = value;
+    button.classList.toggle('has-selection',value !== '問答');
+  }
+  if (bar) document.addEventListener('selectionchange',showChoice);
+  function notify(text, allowCopy = false) {
+    note.hidden = !text;
+    status.textContent = text;
+    copy.hidden = !allowCopy;
+  }
+  copy.onclick = async () => {
+    if (!pending) return;
+    try {
+      await navigator.clipboard.writeText(pending);
+      notify('已複製，請貼到下方輸入框。');
+    } catch {
+      notify(pending);
+      const range = document.createRange();
+      range.selectNodeContents(status);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+    }
+  };
+  function sendDraft() {
+    if (!panel.open || !pending || pending.length > 2048 || !ready) return;
+    frame.contentWindow.postMessage({type:'reader.draft', id:serial, draft:pending},chat);
+  }
+  function sendPalette() {
+    frame?.contentWindow?.postMessage({type:'reader.connect', dark:document.documentElement.dataset.palette==='dark'},chat);
+  }
+  window.addEventListener('message', e => {
+    if (!frame || e.origin !== chat || e.source !== frame.contentWindow) return;
+    if (e.data?.type === 'buddha.ready') {
+      ready = true;
+      loading.hidden = true;
+      sendPalette();
+      sendDraft();
+    } else if (e.data?.type === 'buddha.draft' && e.data.id === serial && panel.open) {
+      clearTimeout(timer);
+      if (e.data.accepted) {
+        pending = '';
+        notify('');
+      } else notify('已保留原草稿。想加入選文，可複製後貼上。',true);
+    }
+  });
+  function load() {
+    if (frame) return;
+    frame = document.createElement('iframe');
+    frame.referrerPolicy = 'no-referrer';
+    frame.title = '法語禪心 · 佛法問答';
+    frame.src = chat + '/';
+    frame.addEventListener('load',() => {
+      loading.hidden = true;
+      sendPalette();
+      if (panel.open && pending && !ready) notify('可複製選句，再貼到下方輸入框。',true);
+    });
+    panel.querySelector('.ask-host').append(frame);
+    new MutationObserver(sendPalette).observe(document.documentElement,{attributes:true,attributeFilter:['data-palette']});
+  }
+  function split(enable, line) {
+    if (document.body.classList.contains('reading-with-chat') === enable) return;
+    const anchor = line || [...document.querySelectorAll('.article-body p[id]')].find(p=>p.getBoundingClientRect().bottom>92);
+    const top = anchor?.getBoundingClientRect().top;
+    document.body.classList.toggle('reading-with-chat',enable);
+    if (anchor && top < innerHeight && scrollY > 1)
+      window.scrollBy(0,anchor.getBoundingClientRect().top-top);
+  }
+  function open(trigger, chosen) {
+    originator = trigger;
+    highlighted?.classList.remove('asked-line');
+    highlighted = chosen?.line;
+    highlighted?.classList.add('asked-line');
+    if (chosen) getSelection().removeAllRanges();
+    const long = chosen?.text?.length > 240;
+    serial++;
+    clearTimeout(timer);
+    pending = chosen?.draft || (chosen && !long ? '「' + chosen.text + '」這句話該怎麼理解？' : '');
+    notify(long ? '選文較長，請選取 240 字以內的一段再試。' : '');
+    if (!panel.open) {
+      if (bar && wide.matches) {
+        split(true,highlighted);
+        panel.show();
+      } else panel.showModal();
+    }
+    button.setAttribute('aria-expanded','true');
+    close.focus({preventScroll:true});
+    load();
+    sendDraft();
+    if (pending.length > 2048) {
+      notify('這段引文較長，可完整複製後貼上編輯。',true);
+      return;
+    }
+    if (pending) timer = setTimeout(() => {
+      if (pending && panel.open) notify('可複製選句，再貼到下方輸入框。',true);
+    },3500);
+  }
+  if (bar && article) {
+    article.dataset.askSource = 'true';
+    article.addEventListener('ink:ask-source',e => {
+      const {trigger, line, draft} = e.detail;
+      open(trigger,{line, draft});
+    });
+  }
+  button.addEventListener('pointerdown',() => { pressed = selection(); });
+  button.addEventListener('pointercancel',() => { pressed = null; });
+  button.onclick = e => {
+    const choice = (e.detail && pressed) || selection();
+    pressed = null;
+    if (panel.open && !choice) panel.close();
+    else open(button,choice);
+  };
+  link.onclick = e => {
+    if (e.metaKey || e.altKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    open(link,null);
+  };
+  close.onclick = () => panel.close();
+  document.addEventListener('keydown', e => {
+    if (panel.open && e.key === 'Escape' && !document.querySelector('dialog:modal')) panel.close();
+  });
+  wide.addEventListener('change',()=>{if (bar && panel.open) panel.close()});
+  panel.onclose = () => {
+    clearTimeout(timer);
+    serial++;
+    pending = '';
+    notify('');
+    const pos = highlighted?.getBoundingClientRect();
+    split(false,pos && pos.bottom > 56 && pos.top < innerHeight ? highlighted : null);
+    highlighted?.classList.remove('asked-line');
+    highlighted = null;
+    button.setAttribute('aria-expanded','false');
+    originator?.focus({preventScroll:true});
+    showChoice();
+  };
+})();

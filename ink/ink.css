@@ -254,3 +254,41 @@ dialog nav [aria-current],#dialog-content>a { color:var(--red) }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
 }
+
+:root { --ask-width:clamp(420px,38vw,560px) }
+#ask-passage.has-selection { color:var(--red) }
+#ask-passage.has-selection:before { content:''; background:currentColor; width:5px; height:5px; border-radius:100% }
+.article-body .asked-line { background:linear-gradient(to right,var(--wash),transparent) }
+.article-body .asked-line:after { content:''; position:absolute; left:-.55em; top:.37em; width:2px; height:1.1em; background:var(--red) }
+.article-body .asked-line { position:relative }
+#reader-chat {
+  position:fixed; inset:0 0 auto auto; z-index:8; margin:0; width:min(100%,var(--ask-width));
+  max-width:none; max-height:none; height:100vh; height:100dvh; border:0; border-radius:0;
+  background:var(--paper); color:var(--ink); box-shadow:0 0 32px #291e0914;
+  border-left:1px solid var(--line); overflow:hidden; overscroll-behavior:contain;
+}
+#reader-chat[open] { display:flex; flex-direction:column; animation:ask-arrive .24s ease-out }
+@keyframes ask-arrive { from { transform:translateX(12px); opacity:.3 } }
+#reader-chat::backdrop { background:#15171035; backdrop-filter:blur(2px) }
+.ask-nav { display:flex; flex:none; justify-content:space-between; align-items:center; padding:0 21px; border-bottom:1px solid var(--line); font:15px/1.5 var(--song); min-height:54px; color:var(--soft) }
+.ask-nav span { font-size:17px; letter-spacing:.14em; color:var(--ink) }
+.ask-nav a,.ask-nav button { display:flex; align-items:center; min-height:44px }
+.ask-nav .ask-close { color:var(--red) }
+.ask-note { padding:.7em 1.3em; background:var(--wash); display:flex; align-items:center; justify-content:space-between; gap:12px; font:15px/1.65 var(--prose,var(--copy)); max-height:25dvh; overflow-y:auto }
+.ask-note button { color:var(--red); flex:none; min-height:40px }
+.ask-host { position:relative; flex:1; min-height:0 }
+.ask-host iframe { display:block; border:0; width:100%; height:100% }
+.ask-loading { position:absolute; inset:0; display:grid; place-items:center; color:var(--soft); background:var(--paper); pointer-events:none }
+html:has(.reading-with-chat #reader-chat[open]):not(:has(dialog:modal)) { overflow:auto }
+.reading-with-chat { margin-right:var(--ask-width); overflow-anchor:none; --edge:3vw }
+.reading-with-chat .mast .brand-name { display:none }
+.reading-with-chat .mast>div { gap:1em }
+@media(max-width:1059px) {
+  #reader-chat { width:100%; border:0 }
+}
+@media(max-width:540px) {
+  .book .reading:has(#ask-passage) { gap:clamp(8px,2.7vw,14px) }
+  .reading:has(#ask-passage) .tally,.reading:has(#ask-passage) svg { display:none }
+  .ask-nav { padding:0 15px; font-size:14px }
+}
+@media(max-width:355px) { .book .reading:has(#ask-passage) { font-size:14px } }

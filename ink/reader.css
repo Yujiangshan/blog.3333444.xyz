@@ -117,3 +117,30 @@ html:has(.book) { scroll-padding-top:0 }
   .typeset { padding:8px }
   .setting span { width:2.6em }
 }
+
+.book .study-actions {
+  display:flex; flex-wrap:wrap; align-items:center; gap:0 1.4em; margin-top:.46em;
+  color:var(--sage); font:1rem/1.55 var(--prose);
+}
+.study-actions button { display:inline-flex; align-items:center; gap:.36em; min-height:44px }
+.study-actions button[aria-expanded=true],.study-ask,.study-current { color:var(--red) }
+.study-actions button:hover,.study-more:hover { text-decoration:underline; text-underline-offset:.32em }
+.study-count { font: .87em Georgia,serif; color:var(--muted); font-variant-numeric:tabular-nums }
+.study-actions .icon { width:1.08em; height:1.08em }
+.study-links { margin:.25em 0 .5em; border-block:1px solid var(--line); padding:.75em 0 .28em }
+.study-heading { color:var(--muted); font: .86em/1.55 var(--prose); letter-spacing:.035em }
+.study-list { list-style:none; margin:.28em 0 0; padding:0 }
+.study-list a {
+  display:flex; align-items:center; justify-content:space-between; gap:.7em; color:var(--ink);
+  padding:.42em 0; font:1em/1.55 var(--prose); min-height:44px; text-wrap:pretty;
+}
+.study-list li+li { border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent) }
+.study-arrow,.study-code { flex:none; font-size:.8em; color:var(--muted) }
+.study-list a:hover,.study-list a:hover .study-arrow { color:var(--red) }
+.study-more { min-height:42px; color:var(--sage); font-size:.9em }
+.study-current { box-shadow:inset 3px 0 var(--red); padding-left:.65em }
+.annotation .study-links:last-of-type { margin-bottom:0 }
+.annotation:has(.study-actions) .fold { font: .86em/1.5 var(--prose); color:var(--muted); min-height:42px }
+@media(max-width:420px) {
+  .book .study-actions { gap:0 1em; font-size:15.5px }
+}
