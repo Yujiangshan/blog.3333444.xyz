@@ -2,9 +2,9 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>問答 · 不二與一念</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <style>
         @font-face {
@@ -341,19 +341,21 @@
             .msg-ai .bubble { max-width: 97%; }
         }
     </style>
-</head>
-<body>
-    <nav class="nav">
-        <a href="/" class="nav-brand"><span class="nav-title" style="margin-right:0">不二與一念</span><span class="nav-seal" aria-hidden="true"><i>不</i><i>一</i><i>二</i><i>念</i></span></a>
-        <div class="nav-right">
-            <button class="btn-toggle" onclick="toggleMode()" id="modeBtn">大字版</button>
-            <div class="nav-links">
-                <a href="/">文章</a>
-                <a href="/chat.html" class="active">問答</a>
-                <a href="/about.html">關於</a>
-            </div>
-        </div>
-    </nav>
+
+<link rel="stylesheet" href="ink/ink.css">
+<script data-cfasync="false">
+try {
+  const palette = localStorage.getItem('ink.palette');
+  if (palette === 'light' || palette === 'dark') document.documentElement.dataset.palette = palette;
+} catch {}
+</script>
+<script data-cfasync="false" src="ink/ink.js" defer></script>
+</head><body class="chat"><svg aria-hidden="true" style="position:absolute;width:0;height:0"><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.6 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11.1 11.1Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4m11.2 11.2L20 20M4 20l2.4-2.4M17.6 6.4 20 4"/></symbol><symbol id="i-mark" viewBox="0 0 24 24"><path d="M5.5 4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v17L12 16.5 5.5 21Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 4.5v14q5-1.5 10 1.5 5-3 10-1.5v-14Q17 3 12 6v14"/></symbol><symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 18C7 14 7 8 12 3c5 5 5 11 0 15ZM8.3 10Q6 8 2 8q0 10 10 10Q22 18 22 8q-4 0-6.3 2M2 17q4 5 10 1 6 4 10-1"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></symbol><symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol></svg>
+<nav class="mast" aria-label="站內導覽"><div>
+<a href="index.html" class="brand" aria-label="不二與一念首頁"><span class="seal" aria-hidden="true"><i>不</i><i>一</i><i>二</i><i>念</i></span><span class="brand-name">不二與一念</span></a>
+<a href="index.html">文章</a><a href="chat.html" aria-current="page">問答</a><a href="about.html">關於</a><a class="channel" href="https://www.youtube.com/@%E4%B8%80%E5%BF%B5%E4%B8%8D%E4%BA%8C" target="_blank" rel="noopener">YouTube <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+<div class="actions"><button id="modeBtn" onclick="toggleMode()">大字版</button><a id="shelf" href="index.html?saved=1#library" aria-label="我的書籤"><svg class="icon mark" aria-hidden="true"><use href="#i-mark"/></svg><span>我的書籤</span></a>
+<button id="palette" aria-label="切換明暗"><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg></button></div></nav>
 
     <div class="main">
         <div id="welcome">
