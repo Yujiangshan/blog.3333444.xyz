@@ -255,6 +255,73 @@ dialog nav [aria-current],#dialog-content>a { color:var(--red) }
   *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
 }
 
+/* The browser chrome disappears when opened from the Home Screen. */
+:root {
+  --app-top:env(safe-area-inset-top,0px);
+  --app-bottom:env(safe-area-inset-bottom,0px);
+  --app-left:env(safe-area-inset-left,0px);
+  --app-right:env(safe-area-inset-right,0px);
+}
+#reader-chat[open] {
+  top:var(--keyboard-y,0px);
+  height:var(--keyboard-height,100dvh);
+  padding:var(--app-top) var(--app-right) var(--app-bottom) var(--app-left);
+}
+@media (orientation:landscape) and (pointer:coarse) {
+  body:is(.home,.post,.about) { padding-inline:var(--app-left) var(--app-right) }
+}
+html[data-home-app] {
+  --dock-size:calc(62px + var(--app-bottom));
+  background:var(--paper);
+  scroll-padding-top:calc(68px + var(--app-top));
+  scroll-padding-bottom:calc(var(--dock-size) + 10px);
+}
+[data-home-app] body { padding-top:var(--app-top); padding-bottom:var(--dock-size) }
+[data-home-app] body.quiet { padding-bottom:var(--app-bottom) }
+[data-home-app] body::before {
+  content:''; position:fixed; inset:0 0 auto; height:var(--app-top);
+  background:var(--paper); pointer-events:none; z-index:6
+}
+[data-home-app] .mast #shelf { display:none }
+[data-home-app] .mast #palette { min-width:44px }
+[data-home-app] :is(a,button) { touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+[data-home-app] .reading { top:var(--app-top) }
+[data-home-app] .reading :is(#chapters,#type,#focus) { min-width:44px; min-height:44px; justify-content:center }
+[data-home-app] .find input { font-size:max(16px,1rem) }
+[data-home-app] .entry button { min-width:44px; min-height:44px }
+.app-dock {
+  position:fixed; inset:auto 0 0; height:var(--dock-size); z-index:5;
+  padding:3px max(10px,var(--app-right)) var(--app-bottom) max(10px,var(--app-left));
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); align-items:stretch;
+  border-top:1px solid var(--line); background:var(--paper);
+  font:500 13px/1.32 -apple-system,system-ui,sans-serif; color:var(--soft);
+  -webkit-user-select:none; user-select:none;
+}
+.app-dock :is(button,a) {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:3px; min-height:48px; width:100%; letter-spacing:.04em; border-radius:14px;
+}
+@media (hover:none) { .app-dock :is(a,button):hover { color:inherit } }
+.app-dock :is(a,button):active { background:var(--wash); color:var(--red) }
+.app-dock :is([aria-current],[aria-pressed=true]) { color:var(--red) }
+.app-dock svg.icon { width:23px; height:23px; stroke-width:1.65 }
+.app-dock [aria-pressed=true] .mark { fill:var(--wash) }
+.app-ask { position:relative; display:flex; align-items:stretch }
+.app-ask svg { position:absolute; pointer-events:none; top:calc(50% - 21px); left:calc(50% - 11.5px) }
+.app-ask #ask-passage { padding-top:26px }
+.app-dock .app-ask:has(.has-selection) { color:var(--red) }
+.app-dock #ask-passage.has-selection:before { display:none }
+.app-toast:not(:empty) {
+  position:fixed; bottom:calc(var(--dock-size) + 16px); z-index:6; left:50%; transform:translateX(-50%);
+  padding:8px 20px; background:var(--ink); color:var(--paper); border-radius:22px; font-size:15px
+}
+.app-resume {
+  display:flex; gap:13px; align-items:center; padding:10px 14px; color:var(--red); border-radius:12px;
+  font:16px/1.6 var(--copy); background:var(--wash); margin:0 auto 18px; min-height:46px
+}
+.app-resume span { flex:1; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.quiet .app-dock, body:has(dialog[open]) .app-dock, body:has(#query:focus) .app-dock { display:none }
+
 :root { --ask-width:clamp(420px,38vw,560px) }
 #ask-passage.has-selection { color:var(--red) }
 #ask-passage.has-selection:before { content:''; background:currentColor; width:5px; height:5px; border-radius:100% }

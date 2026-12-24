@@ -547,6 +547,162 @@
   }
 })();
 
+// Extra controls for the installed reader. Keep normal browser navigation intact.
+(() => {
+  if (window.top !== window || document.body.classList.contains('chat')) return;
+  const installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const root = document.documentElement;
+  const find = selector => document.querySelector(selector);
+  const chatLink = find('.mast a[href$="chat.html"]');
+  if (installed) root.dataset.homeApp = '';
+
+  function mount() {
+    // Only the top document gets the actual keyboard rectangle on iOS.
+    const panel = find('#reader-chat');
+    const vv = window.visualViewport;
+    if (vv && panel) {
+      const fitPanel = () => {
+        const active = panel.open && vv.scale === 1 && innerHeight - vv.height > 90;
+        if (active) {
+          panel.style.setProperty('--keyboard-y', vv.offsetTop + 'px');
+          panel.style.setProperty('--keyboard-height', vv.height + 'px');
+        } else {
+          panel.style.removeProperty('--keyboard-y');
+          panel.style.removeProperty('--keyboard-height');
+        }
+      };
+      vv.addEventListener('resize', fitPanel);
+      vv.addEventListener('scroll', fitPanel);
+      panel.addEventListener('close', fitPanel);
+    }
+    if (!installed || !chatLink || !find('.mast')) return;
+    const dock = document.createElement('nav');
+    dock.className = 'app-dock';
+    dock.setAttribute('aria-label', '常用功能');
+    const isPost = document.body.classList.contains('post');
+    const query = find('#query');
+    const shelf = find('#shelf');
+    const home = find('.mast .brand').href;
+    const icons = {
+      ask: 'M20 15a4 4 0 0 1-4 4H9l-5 3v-7a10 10 0 0 1-1-5 8 8 0 0 1 8-7h2a8 8 0 0 1 8 8q0 2-1 4ZM8 11h.1m3.8 0h.1m3.8 0h.1',
+      back: 'm15 4-8 8 8 8',
+      share: 'M12 15V2m-4 4 4-4 4 4M7 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-2'
+    };
+    const icon = key => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">' +
+      (icons[key] ? '<path d="' + icons[key] + '"/>' : '<use href="#i-' + key + '"/>') + '</svg>';
+    function item(label, key, action) {
+      const link = typeof action === 'string';
+      const el = document.createElement(link ? 'a' : 'button');
+      if (link) el.href = action;
+      else { el.type = 'button'; el.onclick = action; }
+      el.innerHTML = icon(key);
+      el.append(label);
+      dock.append(el);
+      return el;
+    }
+    const setCurrent = (button, current) => {
+      if (current) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    };
+    if (isPost) {
+      // Return to the preceding list when possible. A bookmark may have no history.
+      item('返回', 'back', () => {
+        if (history.length > 1 && document.referrer.startsWith(location.origin + '/') &&
+            new URL(document.referrer).pathname !== location.pathname) history.back();
+        else location.assign(home);
+      });
+      const save = find('#save');
+      if (save) dock.append(save);
+      const feedback = document.createElement('div');
+      feedback.className = 'app-toast';
+      feedback.setAttribute('role','status');
+      document.body.append(feedback);
+      let timer;
+      item('分享', 'share', async () => {
+        const url = location.origin + location.pathname;
+        const title = find('article h1')?.textContent || document.title;
+        if (navigator.share) {
+          try { await navigator.share({ title, url }); return; }
+          catch (error) { if (error.name === 'AbortError') return; }
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          feedback.textContent = '已複製文章連結';
+          clearTimeout(timer);
+          timer = setTimeout(() => { feedback.textContent = ''; }, 1800);
+        } catch {
+          window.prompt('複製文章連結', url);
+        }
+      });
+      // Move the real selection-aware control so pointerdown still captures the quote.
+      const ask = find('#ask-passage');
+      if (ask) {
+        const slot = document.createElement('div');
+        slot.className = 'app-ask';
+        slot.innerHTML = icon('ask');
+        slot.append(ask);
+        dock.append(slot);
+      } else item('問答','ask', () => chatLink.click());
+      const slug = document.body.dataset.id;
+      const remember = () => {
+        try {
+          // Existing bookmark state is the only opt-in to saving reading progress.
+          if (save?.getAttribute('aria-pressed') === 'true' && localStorage.getItem('ink.place.' + slug))
+            localStorage.setItem('ink.lastSaved',slug);
+        } catch {}
+      };
+      window.addEventListener('pagehide', remember);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) remember(); });
+    } else {
+      const articles = item('文章','book',home);
+      const search = item('搜尋','search',query ? () => {
+        query.focus({preventScroll:true});
+        query.scrollIntoView({block:'center'});
+      } : home + '#library');
+      const bookmarks = item('書籤','mark',shelf.href);
+      item('問答','ask',() => chatLink.click());
+      const resume = document.createElement('a');
+      resume.className = 'app-resume';
+      resume.hidden = true;
+      if (query) find('#library').prepend(resume);
+      function update() {
+        const saved = new URLSearchParams(location.search).get('saved') === '1';
+        setCurrent(articles, !!query && !query.value && !saved);
+        setCurrent(search, !!query && !!query.value && !saved);
+        setCurrent(bookmarks, saved);
+        resume.hidden = true;
+        if (!query || saved || query.value || new URLSearchParams(location.search).has('page')) return;
+        try {
+          const slug = localStorage.getItem('ink.lastSaved');
+          if (!slug || !JSON.parse(localStorage.getItem('ink.shelf') || '[]').includes(slug)) return;
+          const pos = JSON.parse(localStorage.getItem('ink.place.' + slug));
+          if (!pos || !/^line-[1-9]\d*$/.test(pos.id)) return;
+          const post = JSON.parse(find('#collection').textContent).posts.find(p => p.slug === slug);
+          if (!post) return;
+          const title = document.createElement('span');
+          title.textContent = post.title;
+          resume.replaceChildren('接著讀', title, '›');
+          resume.href = 'posts/' + encodeURIComponent(slug) + '.html#resume';
+          resume.hidden = false;
+        } catch {}
+      }
+      if (query) {
+        query.enterKeyHint = 'search';
+        query.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) query.blur();
+        });
+        new MutationObserver(update).observe(find('#entries'), {childList:true});
+      }
+      window.addEventListener('pageshow', update);
+      update();
+    }
+    document.body.append(dock);
+  }
+  // The reading tools and the optional chat bridge install their handlers first.
+  if (document.readyState === 'complete') mount();
+  else document.addEventListener('DOMContentLoaded', mount, {once:true});
+})();
+
 // Loaded after the blog reader. Do not load a third-party frame while reading.
 (() => {
   const link = document.querySelector('.mast a[href$="chat.html"]');
@@ -657,6 +813,7 @@
     if (frame) return;
     frame = document.createElement('iframe');
     frame.referrerPolicy = 'no-referrer';
+    frame.allow = 'web-share ' + chat;
     frame.title = '法語禪心 · 佛法問答';
     frame.style.visibility = 'hidden';
     frame.src = chat + '/';
