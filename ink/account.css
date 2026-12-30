@@ -1,0 +1,25 @@
+/* Shared sign-in notice and public policy pages. */
+.account-note {
+  width:min(90%,920px); margin:clamp(38px,5vw,72px) auto 0;
+  border-top:1px solid var(--line); padding-top:28px;
+  font:1.0625rem/1.9 var(--copy); color:var(--soft);
+}
+.account-note>div,.account-note nav,.policy-links {
+  display:flex; flex-wrap:wrap; align-items:center; column-gap:1.4em;
+}
+.account-note>div { gap:14px; color:var(--ink) }
+.account-note img { border-radius:9px }
+.account-note h2 { font-size:1.36rem; letter-spacing:.12em }
+.account-note p { margin:14px 0 4px; max-width:45em; text-wrap:pretty }
+.account-note nav,.policy-links { font:1.025rem/1.6 var(--song) }
+.account-note nav a,.policy-links a { display:inline-flex; align-items:center; min-height:44px }
+.account-note a,.policy article a { color:var(--red); text-decoration:underline; text-underline-offset:.28em; text-decoration-thickness:1px }
+.account-note a:hover,.policy article a:hover { color:var(--ink) }
+.account-note+.end { margin-top:24px }
+.policy main:before { height:clamp(86px,12vw,155px) }
+.policy article>header span { display:block; color:var(--red); font:1.12rem/1.6 var(--song); letter-spacing:.2em; margin:0 0 .4em }
+.policy article>header { margin-bottom:32px!important }
+.policy .article-body { font-size:clamp(1.125rem,1.35vw,1.25rem); line-height:1.94; text-wrap:pretty }
+.policy .article-body h2 { font-size:1.24em; margin:1.7em 0 .62em }
+.policy-links { border-top:1px solid var(--line); margin-top:2em; padding-top:1em; justify-content:space-between }
+.policy .end { margin-top:26px }
